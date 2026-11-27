@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -22,11 +23,13 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
   return (
     <html lang="en" className={jakarta.variable}>
       <body className="font-sans antialiased bg-white text-brand-navy selection:bg-brand-gold/20 selection:text-brand-navy">
       <Header/>
         {children}
+        {gaId && <GoogleAnalytics gaId={gaId} />}
         <Footer/>
       </body>
     </html>
