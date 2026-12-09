@@ -741,25 +741,25 @@ export default function Footer() {
             <ul className="space-y-2.5">
               <li>
                 <a
-                  href="mailto:rajatprasad@prashantiacademy.in"
+                  href="mailto:info@prashantiacademy.in"
                   className="group flex items-center gap-2.5 text-xs text-slate-300 transition-colors hover:text-brand-gold"
                 >
                   <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/5 transition-colors group-hover:border-brand-gold/40 group-hover:bg-brand-gold/10">
                     <Mail className="h-3.5 w-3.5 text-brand-gold" />
                   </div>
-                  <span>rajatprasad@prashantiacademy.in</span>
+                  <span>info@prashantiacademy.in</span>
                 </a>
               </li>
               <li>
-                <a  
-                  href="tel:+919930093014"
-                  className="group flex items-center gap-2.5 text-xs text-slate-300 transition-colors hover:text-brand-gold"
+                <button  
+                  onClick={() => setIsModalOpen(true)}
+                  className="cursor-pointer group flex items-center gap-2.5 text-xs text-slate-300 transition-colors hover:text-brand-gold"
                 >
                   <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/5 transition-colors group-hover:border-brand-gold/40 group-hover:bg-brand-gold/10">
                     <Phone className="h-3.5 w-3.5 text-brand-gold" />
                   </div>
                   <span>Schedule Consultation Call</span>
-                </a>
+                </button>
               </li>
             </ul>
 
@@ -794,7 +794,7 @@ export default function Footer() {
                 onClick={() => setIsModalOpen(true)}
                 className="group inline-flex w-full items-center justify-center gap-2 rounded-xl border border-brand-gold/40 bg-brand-gold/10 py-2.5 text-xs font-bold uppercase tracking-wider text-brand-gold transition-all duration-300 hover:bg-brand-gold hover:text-slate-950 active:scale-98 cursor-pointer"
               >
-                <span>Enroll Now</span>
+                <span>Enquire Now</span>
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
             </div>

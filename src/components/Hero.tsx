@@ -1,4 +1,3 @@
-// LIGHT HERO SECTION
 
 // "use client";
 
@@ -337,7 +336,6 @@ export default function Hero() {
             );
           })}
         </motion.div>
-
       </div>
     </section>
   );
