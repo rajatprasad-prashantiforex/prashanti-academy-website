@@ -47,7 +47,7 @@ function ThankYouContent() {
             </div>
 
             <span className="mt-5 inline-block rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-emerald-300">
-              Payment Successful • ₹49 Received
+              Payment Successful • ₹99 Received
             </span>
 
             <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
@@ -217,29 +217,7 @@ function ThankYouContent() {
 
             <div className="flex flex-col gap-3 sm:flex-row">
               <a
-                href={calendarUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3.5 text-sm font-extrabold text-slate-950 shadow-sm transition hover:bg-amber-300"
-              >
-                <svg
-                  className="h-4 w-4"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                  />
-                </svg>
-                <span>Add to Google Calendar</span>
-              </a>
-
-              <a
-                href="https://wa.me/919930093014?text=Hi%2C%20I%20just%20completed%20my%20%E2%82%B949%20payment%20for%20the%20Stock%20Market%20Analysis%20Webinar%20on%2020%20December%202026."
+                href="https://wa.me/919930093014"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 px-5 py-3.5 text-sm font-bold text-emerald-900 transition hover:bg-emerald-100"
@@ -257,20 +235,6 @@ function ThankYouContent() {
             </div>
           </div>
         </div>
-
-        {/* Footer Disclaimer */}
-        <p className="mt-6 text-center text-xs leading-relaxed text-slate-500">
-          For educational purposes only. No returns or investment outcomes are
-          promised. Enquiries:{" "}
-          <a
-            href="https://rajatprasad.com"
-            target="_blank"
-            rel="noreferrer"
-            className="font-medium text-slate-700 underline"
-          >
-            rajatprasad.com
-          </a>
-        </p>
       </section>
     </main>
   );
