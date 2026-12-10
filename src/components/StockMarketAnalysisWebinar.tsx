@@ -713,12 +713,12 @@ async function handleFormSubmit(e: React.FormEvent) {
             <div className="flex flex-wrap items-center gap-3 text-slate-700">
               <span className="font-semibold">Need help?</span>
               <a
-                href="https://wa.me/919930093014?text=Hi%2C%20I%20have%20a%20query%20about%20the%20Stock%20Market%20Analysis%20Webinar%20on%2020%20December%202026."
+                href="https://wa.me/8452808533?text=Hi"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-800 transition hover:bg-emerald-100"
               >
-                <span>WhatsApp 99300 93014</span>
+                <span>WhatsApp 84528 08533</span>
               </a>
               <span className="text-slate-300">|</span>
               <a

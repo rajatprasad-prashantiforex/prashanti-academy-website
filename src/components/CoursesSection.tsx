@@ -286,29 +286,29 @@ export default function CoursesSection() {
       ctaText: "View Live Batches",
       popular: true,
     },
-    {
-      type: "Offline Courses",
-      badge: "Self-Paced Recorded Video Series",
-      heading: "Master Market Mechanics at Your Own Pace",
-      tagline: "Pre-recorded structured video libraries & platform access",
-      desc: "Structured recorded video lessons available on YouTube and dedicated learning portals. Learn complex finance step-by-step with zero scheduling pressure and pause-and-rewatch convenience.",
-      image: "/images/offline-course-card.png",
-      link: "https://rajatprasad.creator-betterme.com/products",
-      icon: PlaySquare,
-      features: [
-        "Structured video modules on YouTube/Portal",
-        "Pause, rewind, and study at your own pace",
-        "Downloadable cheatsheets and templates",
-        "Lifetime access to uploaded lecture updates",
-      ],
-      metrics: [
-        { label: "Delivery", value: "Recorded Videos", icon: Video },
-        { label: "Access", value: "Lifetime Access", icon: InfinityIcon },
-        { label: "Flexibility", value: "100% Self-Paced", icon: Download },
-      ],
-      ctaText: "Explore Recorded Library",
-      popular: false,
-    },
+    // {
+    //   type: "Offline Courses",
+    //   badge: "Self-Paced Recorded Video Series",
+    //   heading: "Master Market Mechanics at Your Own Pace",
+    //   tagline: "Pre-recorded structured video libraries & platform access",
+    //   desc: "Structured recorded video lessons available on YouTube and dedicated learning portals. Learn complex finance step-by-step with zero scheduling pressure and pause-and-rewatch convenience.",
+    //   image: "/images/offline-course-card.png",
+    //   link: "https://rajatprasad.creator-betterme.com/products",
+    //   icon: PlaySquare,
+    //   features: [
+    //     "Structured video modules on YouTube/Portal",
+    //     "Pause, rewind, and study at your own pace",
+    //     "Downloadable cheatsheets and templates",
+    //     "Lifetime access to uploaded lecture updates",
+    //   ],
+    //   metrics: [
+    //     { label: "Delivery", value: "Recorded Videos", icon: Video },
+    //     { label: "Access", value: "Lifetime Access", icon: InfinityIcon },
+    //     { label: "Flexibility", value: "100% Self-Paced", icon: Download },
+    //   ],
+    //   ctaText: "Explore Recorded Library",
+    //   popular: false,
+    // },
   ];
 
   const growUpVariant: Variants = {

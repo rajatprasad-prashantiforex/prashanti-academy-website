@@ -634,10 +634,10 @@ export default function Footer() {
 
   const socialLinks = [
     {
-      name: "Youtube",
-      href: "https://www.youtube.com/@prashantiforex",
-      iconPath: "/images/youtube.svg",
-      hoverColor: "hover:border-[#FF0000] hover:bg-[#FF0000]/15",
+      name: "WhatsApp",
+      href: "https://wa.me/8452808533?text=Hi",
+      iconPath: "/images/whatsapp.svg",
+      hoverColor: "hover:border-[#25D366] hover:bg-[#25D366]/15",
     },
     {
       name: "LinkedIn",
@@ -656,6 +656,12 @@ export default function Footer() {
       href: "https://www.facebook.com/PrashantiForex/",
       iconPath: "/images/facebook.svg",
       hoverColor: "hover:border-[#1877F2] hover:bg-[#1877F2]/15",
+    },
+    {
+      name: "Youtube",
+      href: "https://www.youtube.com/@prashantiforex",
+      iconPath: "/images/youtube.svg",
+      hoverColor: "hover:border-[#FF0000] hover:bg-[#FF0000]/15",
     },
   ];
 

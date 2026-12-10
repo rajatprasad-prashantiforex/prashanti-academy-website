@@ -205,7 +205,7 @@ async function sendZoomConfirmationEmail(
 
               <p style="margin:0 0 6px;font-size:12px;color:#475569;">
                 Need assistance? WhatsApp us at
-                <a href="https://wa.me/919930093014" style="color:#05085e;font-weight:700;text-decoration:none;">99300 93014</a>
+                <a href="https://wa.me/918452808533" style="color:#05085e;font-weight:700;text-decoration:none;">84528 08533</a>
                 or visit
                 <a href="https://prashantiacademy.in" style="color:#05085e;font-weight:700;text-decoration:none;">www.prashantiacademy.in</a>
               </p>
