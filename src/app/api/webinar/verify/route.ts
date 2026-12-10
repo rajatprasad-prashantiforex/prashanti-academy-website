@@ -78,6 +78,50 @@ function escapeHtml(str: string) {
     .replace(/'/g, "&#39;");
 }
 
+function normalizeIndianPhone(rawPhone?: string): string {
+  if (!rawPhone) return "";
+  const cleaned = rawPhone.replace(/[^\d+]/g, "");
+  if (cleaned.startsWith("+")) return cleaned;
+  if (cleaned.startsWith("91") && cleaned.length === 12) return `+${cleaned}`;
+  if (cleaned.length === 10) return `+91${cleaned}`;
+  return cleaned;
+}
+
+async function sendWebinarWhatsAppMessage(params: {
+  phone?: string;
+  name: string;
+}) {
+  const apiKey = (process.env.LITELINK_API_KEY || "").trim();
+  const templateName = (process.env.LITELINK_WEBINAR_TEMPLATE || "").trim();
+  const language = (process.env.LITELINK_TEMPLATE_LANG || "en").trim();
+  const zoomLink = (process.env.WEBINAR_ZOOM_JOIN_URL || "").trim();
+
+  const to = normalizeIndianPhone(params.phone);
+  if (!apiKey || !templateName || !to || !zoomLink) return;
+
+  const waRes = await fetch("https://wa.litelink.co.in/api/v1/messages", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      to,
+      type: "template",
+      template: {
+        name: templateName,
+        language,
+        variables: [params.name, zoomLink],
+      },
+    }),
+  });
+
+  if (!waRes.ok) {
+    const errText = await waRes.text();
+    throw new Error(`API error (${waRes.status}): ${errText}`);
+  }
+}
+
 async function sendZoomConfirmationEmail(
   toEmail: string,
   name: string,
@@ -222,7 +266,7 @@ async function sendZoomConfirmationEmail(
 
 export async function POST(req: NextRequest) {
   try {
-    const { payment_id, name, email } = await req.json();
+    const { payment_id, name, email, phone } = await req.json();
     if (!payment_id || !email) {
       return NextResponse.json(
         { error: "Missing payment_id or email" },
@@ -252,11 +296,23 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const cleanName = (name || "Participant").trim();
+    const cleanPhone = typeof phone === "string" ? phone.trim() : "";
+
     await sendZoomConfirmationEmail(
       email.trim(),
       (name || "Participant").trim(),
       payment_id
     );
+
+    try {
+      await sendWebinarWhatsAppMessage({
+        phone: cleanPhone,
+        name: cleanName,
+      });
+    } catch (waErr) {
+      console.error("Litelink WhatsApp Error:", waErr);
+    }
 
     return NextResponse.json({ verified: true });
   } catch (err) {

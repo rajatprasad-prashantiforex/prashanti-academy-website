@@ -231,6 +231,7 @@ async function handleFormSubmit(e: React.FormEvent) {
             payment_id: paymentResult.payment_id,
             name: form.name,
             email: form.email,
+            phone: form.phone,
           }),
         });
 
