@@ -4,11 +4,21 @@ import React, { useEffect, useState } from "react";
 import Script from "next/script";
 import { useRouter } from "next/navigation";
 
+declare global {
+  interface Window {
+    fbq?: (...args: unknown[]) => void;
+    _fbq?: unknown;
+    ZPayments?: any;
+  }
+}
+
 interface SeatFormState {
   name: string;
   email: string;
   phone: string;
 }
+
+const META_PIXEL_ID = "1133832640352831";
 
 const AGENDA_MODULES = [
   {
@@ -139,7 +149,7 @@ const AGENDA_MODULES = [
 ];
 
 export default function StockMarketAnalysisWebinar() {
-    const router = useRouter();
+  const router = useRouter();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [form, setForm] = useState<SeatFormState>({
@@ -151,6 +161,17 @@ export default function StockMarketAnalysisWebinar() {
     null,
   );
   const [errorMsg, setErrorMsg] = useState("");
+
+  useEffect(() => {
+    window.fbq?.("track", "ViewContent", {
+      content_name: "Stock Market Analysis Webinar",
+      content_category: "Webinar",
+      content_ids: ["stock-market-analysis-webinar"],
+      content_type: "product",
+      value: 99.0,
+      currency: "INR",
+    });
+  }, []);
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
@@ -173,89 +194,126 @@ export default function StockMarketAnalysisWebinar() {
     setIsModalOpen(true);
   }
 
-async function handleFormSubmit(e: React.FormEvent) {
-  e.preventDefault();
-  if (!form.name.trim() || !form.email.trim() || !form.phone.trim()) {
-    setErrorMsg("Please fill in your name, email address, and WhatsApp number.");
-    return;
-  }
-
-  setErrorMsg("");
-  setIsProcessing(true);
-
-  try {
-    const res = await fetch("/api/webinar/checkout", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
-    });
-    const sessionData = await res.json();
-
-    if (!res.ok || !sessionData.payments_session_id) {
-      throw new Error(sessionData.error || "Failed to initialize payment.");
+  async function handleFormSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!form.name.trim() || !form.email.trim() || !form.phone.trim()) {
+      setErrorMsg(
+        "Please fill in your name, email address, and WhatsApp number.",
+      );
+      return;
     }
 
-    const ZPaymentsCtor = (window as any).ZPayments;
-    if (!ZPaymentsCtor) {
-      throw new Error("Zoho payment widget failed to load. Please refresh and try again.");
-    }
-
-    const instance = new ZPaymentsCtor({
-      account_id: sessionData.account_id,
-      domain: "IN",
-      otherOptions: {
-        api_key: sessionData.api_key,
-      },
-    });
+    setErrorMsg("");
+    setIsProcessing(true);
 
     try {
-      const paymentResult = await instance.requestPaymentMethod({
-        amount: "99",
-        currency_code: "INR",
-        payments_session_id: sessionData.payments_session_id,
-        currency_symbol: "₹",
-        business: "Prashanti Academy",
-        description: "Stock Market Analysis Webinar (20 Dec 2026)",
-        address: {
-          name: form.name,
-          email: form.email,
-          phone: form.phone,
+      const res = await fetch("/api/webinar/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const sessionData = await res.json();
+
+      if (!res.ok || !sessionData.payments_session_id) {
+        throw new Error(sessionData.error || "Failed to initialize payment.");
+      }
+
+      const ZPaymentsCtor = (window as any).ZPayments;
+      if (!ZPaymentsCtor) {
+        throw new Error(
+          "Zoho payment widget failed to load. Please refresh and try again.",
+        );
+      }
+
+      const instance = new ZPaymentsCtor({
+        account_id: sessionData.account_id,
+        domain: "IN",
+        otherOptions: {
+          api_key: sessionData.api_key,
         },
       });
 
-      if (paymentResult?.payment_id) {
-        const verifyRes = await fetch("/api/webinar/verify", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            payment_id: paymentResult.payment_id,
+      const icEventId = `ic_${sessionData.payments_session_id}`;
+      window.fbq?.(
+        "track",
+        "InitiateCheckout",
+        {
+          content_ids: ["stock-market-analysis-webinar"],
+          content_type: "product",
+          num_items: 1,
+          value: 99.0,
+          currency: "INR",
+        },
+        { eventID: icEventId },
+      );
+
+      try {
+        const paymentResult = await instance.requestPaymentMethod({
+          amount: "99",
+          currency_code: "INR",
+          payments_session_id: sessionData.payments_session_id,
+          currency_symbol: "₹",
+          business: "Prashanti Academy",
+          description: "Stock Market Analysis Webinar (20 Dec 2026)",
+          address: {
             name: form.name,
             email: form.email,
             phone: form.phone,
-          }),
+          },
         });
 
-        if (!verifyRes.ok) {
-          throw new Error("Payment captured, but verification email failed. Contact support.");
-        }
+        if (paymentResult?.payment_id) {
+          const verifyRes = await fetch("/api/webinar/verify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              payment_id: paymentResult.payment_id,
+              name: form.name,
+              email: form.email,
+              phone: form.phone,
+              event_source_url: window.location.href,
+            }),
+          });
 
-        setSubmittedData({ ...form });
-        setIsModalOpen(false);
-    router.push(
-      `/webinar/thank-you?payment_id=${encodeURIComponent(
-        paymentResult.payment_id,
-      )}&name=${encodeURIComponent(form.name.trim())}`,
-    );
+          if (!verifyRes.ok) {
+            throw new Error(
+              "Payment captured, but verification email failed. Contact support.",
+            );
+          }
+
+          const purchaseEventId = `purchase_${paymentResult.payment_id}`;
+          window.fbq?.(
+            "track",
+            "Purchase",
+            {
+              value: 99.0,
+              currency: "INR",
+              content_ids: ["stock-market-analysis-webinar"],
+              content_type: "product",
+              num_items: 1,
+            },
+            { eventID: purchaseEventId },
+          );
+
+          setSubmittedData({ ...form });
+          setIsModalOpen(false);
+          router.push(
+            `/webinar/thank-you?payment_id=${encodeURIComponent(
+              paymentResult.payment_id,
+            )}&name=${encodeURIComponent(form.name.trim())}`,
+          );
+        }
+      } finally {
+        await instance.close();
       }
+    } catch (err: any) {
+      setErrorMsg(
+        err?.message || "Payment was cancelled or failed. Please try again.",
+      );
     } finally {
-      await instance.close();
+      setIsProcessing(false);
     }
-  } catch (err: any) {
-    setErrorMsg(err?.message || "Payment was cancelled or failed. Please try again.");
-  } finally {
-    setIsProcessing(false);
   }
-}
 
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900 selection:bg-amber-300 selection:text-slate-950">
@@ -263,6 +321,21 @@ async function handleFormSubmit(e: React.FormEvent) {
         src="https://static.zohocdn.com/zpay/zpay-js/v1/zpayments.js"
         strategy="afterInteractive"
       />
+
+      <Script id="meta-pixel-webinar" strategy="afterInteractive">
+        {`
+          !function(f,b,e,v,n,t,s)
+          {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+          n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+          if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+          n.queue=[];t=b.createElement(e);t.async=!0;
+          t.src=v;s=b.getElementsByTagName(e)[0];
+          s.parentNode.insertBefore(t,s)}(window, document,'script',
+          'https://connect.facebook.net/en_US/fbevents.js');
+          fbq('init', '${META_PIXEL_ID}');
+          fbq('track', 'PageView');
+        `}
+      </Script>
       <style jsx global>{`
         @keyframes ribbonShimmer {
           0% {
@@ -749,6 +822,42 @@ async function handleFormSubmit(e: React.FormEvent) {
         </div>
       </footer>
 
+      {!isModalOpen && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/15 bg-[#040744]/95 px-4 py-3 backdrop-blur-md shadow-[0_-8px_24px_rgba(2,6,23,0.35)] sm:hidden">
+          <div className="mx-auto flex max-w-md items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-[11px] font-semibold text-amber-300">
+                20 Dec 2026 • 10:00 AM IST
+              </p>
+              <p className="truncate text-xs tracking-wider font-medium text-slate-200">
+                Live Zoom Webinar
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={openBookingModal}
+              className="group inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-sm font-extrabold text-slate-950 shadow-lg shadow-amber-400/20 transition active:scale-[0.98] hover:bg-amber-300"
+            >
+              <span>Reserve my seat for ₹99</span>
+              <svg
+                className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2.5}
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      )}
+
       {isModalOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm"
@@ -878,9 +987,7 @@ async function handleFormSubmit(e: React.FormEvent) {
                   disabled={isProcessing}
                   className="w-full cursor-pointer rounded-xl bg-amber-400 px-5 py-3.5 text-sm font-extrabold text-slate-950 shadow-md transition hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  {isProcessing
-                    ? "Please wait..."
-                    : "Reserve my seat for ₹99"}
+                  {isProcessing ? "Please wait..." : "Reserve my seat for ₹99"}
                 </button>
               </form>
 
@@ -890,9 +997,8 @@ async function handleFormSubmit(e: React.FormEvent) {
                     Details saved for {submittedData.name} (₹99)
                   </p>
                   <p className="mt-1 text-emerald-800">
-                    Zoom confirmation will be sent to{" "}
-                    <strong>{submittedData.email}</strong> once Zoho Payments is
-                    wired in the next step.
+                    Zoom link will be sent to{" "}
+                    <strong>{submittedData.email}</strong>
                   </p>
                 </div>
               )}
