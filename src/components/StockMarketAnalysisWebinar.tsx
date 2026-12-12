@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Script from "next/script";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 declare global {
   interface Window {
@@ -150,6 +150,7 @@ const AGENDA_MODULES = [
 
 export default function StockMarketAnalysisWebinar() {
   const router = useRouter();
+  const pathname = usePathname();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [form, setForm] = useState<SeatFormState>({
@@ -163,7 +164,11 @@ export default function StockMarketAnalysisWebinar() {
   const [errorMsg, setErrorMsg] = useState("");
 
   useEffect(() => {
-    window.fbq?.("track", "ViewContent", {
+  const sendVisitEvents = () => {
+    if (typeof window.fbq !== "function") return false;
+
+    window.fbq("track", "PageView");
+    window.fbq("track", "ViewContent", {
       content_name: "Stock Market Analysis Webinar",
       content_category: "Webinar",
       content_ids: ["stock-market-analysis-webinar"],
@@ -171,7 +176,32 @@ export default function StockMarketAnalysisWebinar() {
       value: 99.0,
       currency: "INR",
     });
-  }, []);
+    return true;
+  };
+
+  if (sendVisitEvents()) return;
+
+  let attempts = 0;
+  const timer = window.setInterval(() => {
+    attempts += 1;
+    if (sendVisitEvents() || attempts >= 25) {
+      window.clearInterval(timer);
+    }
+  }, 200);
+
+  return () => window.clearInterval(timer);
+}, [pathname]);
+
+//   useEffect(() => {
+//     window.fbq?.("track", "ViewContent", {
+//       content_name: "Stock Market Analysis Webinar",
+//       content_category: "Webinar",
+//       content_ids: ["stock-market-analysis-webinar"],
+//       content_type: "product",
+//       value: 99.0,
+//       currency: "INR",
+//     });
+//   }, []);
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
