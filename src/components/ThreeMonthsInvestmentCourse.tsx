@@ -1035,7 +1035,7 @@ export default function ThreeMonthsInvestmentCourse() {
               )}
             </form>
 
-            {activeOffer && (
+            {/* {activeOffer && (
               <div className="mt-5 border-t border-slate-100 pt-4">
                 <p className="mb-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                   Available Offer
@@ -1061,7 +1061,7 @@ export default function ThreeMonthsInvestmentCourse() {
                   </span>
                 </button>
               </div>
-            )}
+            )} */}
           </div>
         </div>
       )}
