@@ -937,7 +937,7 @@ export default function StockMarketAnalysisWebinar() {
               </div>
             </div>
 
-            <div className="p-6">
+            {/* <div className="p-6">
               <div className="mb-4 flex items-center justify-between rounded-xl border border-amber-300/60 bg-amber-50 px-4 py-2.5 text-xs">
                 <span className="font-semibold text-slate-800">
                   Live Webinar Seat Fee
@@ -1032,19 +1032,49 @@ export default function StockMarketAnalysisWebinar() {
                   </p>
                 </div>
               )}
-
-              {/* <p className="mt-4 text-center text-[11px] text-slate-500">
-                Need help?{" "}
-                <a
-                  href="https://wa.me/919930093014?text=Hi%2C%20I%20need%20help%20registering%20for%20the%20Stock%20Market%20Analysis%20webinar."
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-semibold text-[#05085E] underline"
+            </div> */}
+                        <div className="p-6 text-center">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-amber-100 text-amber-700">
+                <svg
+                  className="h-6 w-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={2}
                 >
-                  WhatsApp 99300 93014
-                </a>
-              </p> */}
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"
+                  />
+                </svg>
+              </div>
+
+              <h3 className="mt-4 text-xl font-extrabold text-[#05085E]">
+                Registrations Closed
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                Thank you for your interest. Registrations for the Stock Market
+                Analysis Webinar (20 December 2026) are now closed.
+              </p>
+
+              <div className="mt-6 flex flex-col gap-2.5">
+                {/* <a
+                  href="/courses/three-months-investment-course"
+                  className="w-full rounded-xl bg-amber-400 px-4 py-3 text-sm font-extrabold text-slate-950 transition hover:bg-amber-300"
+                >
+                  Explore 3-Month Investment Course
+                </a> */}
+                <button
+                  type="button"
+                  onClick={() => setIsModalOpen(false)}
+                  className="w-full cursor-pointer rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+                >
+                  Okay
+                </button>
+              </div>
             </div>
+
           </div>
         </div>
       )}
