@@ -3,10 +3,10 @@ import crypto from "crypto";
 import { getZohoAccessToken } from "@/lib/zoho-auth";
 
 export async function POST(req: NextRequest) {
-    return NextResponse.json(
-    { error: "Webinar registrations are now closed." },
-    { status: 403 }
-  );
+//     return NextResponse.json(
+//     { error: "Webinar registrations are now closed." },
+//     { status: 403 }
+//   );
   try {
     const { name, email, phone } = await req.json();
 
@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
         body: JSON.stringify({
           amount: "99.00",
           currency: "INR",
-          description: "Stock Market Analysis Webinar - 20 Dec 2026",
+          description: "Stock Market Analysis Webinar - 03 Jan 2027",
           reference_number: orderRef,
           meta_data: [
             { key: "attendee_name", value: name },

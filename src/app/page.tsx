@@ -16,7 +16,7 @@ export default function Home() {
       <main className="">
        {/* <Header/> */}
        <Hero/>
-      <WebinarSection/>
+      {/* <WebinarSection/> */}
        <AboutAcademy/>
        <AboutTrainer/>
        <CoursesSection/>

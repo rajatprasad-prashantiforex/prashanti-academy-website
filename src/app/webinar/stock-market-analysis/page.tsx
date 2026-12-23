@@ -1,4 +1,5 @@
 import StockMarketAnalysisWebinar from '@/components/StockMarketAnalysisWebinar'
+import StockMarketWebinarEmbed from '@/components/StockMarketWebinar';
 
 export const metadata = {
   title: "Webinar - Stock Market Analysis | Prashanti Academy",
@@ -8,7 +9,8 @@ export const metadata = {
 
 const StockMarketAnalysisWebinarPage = () => {
   return (
-    <StockMarketAnalysisWebinar/>
+    // <StockMarketAnalysisWebinar/>
+    <StockMarketWebinarEmbed/>
   )
 }
 

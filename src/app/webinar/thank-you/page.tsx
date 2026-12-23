@@ -16,17 +16,16 @@ function ThankYouContent() {
     "https://calendar.google.com/calendar/render?action=TEMPLATE" +
     "&text=" +
     encodeURIComponent("Stock Market Analysis Live Webinar — Rajat Prasad") +
-    "&dates=20261220T100000Z/20261220T123000Z" +
+    "&dates=20270103T053000Z/20270103T080000Z" +
     "&details=" +
     encodeURIComponent(
-      "Live Educational Webinar presented by Rajat Prasad (30+ years in investment banking & treasury).\n\nCheck your registered email inbox from Prashanti Academy for your Zoom joining link.\n\nEnquiries: WhatsApp 99300 93014 | rajatprasad.com"
+      "Live Educational Webinar presented by Rajat Prasad (25+ years in banking & treasury markets).\n\nYour seat is confirmed. Please join 5 minutes early using your registered name.\n\nEnquiries: WhatsApp 84528 08533 | prashantiacademy.in"
     ) +
     "&location=" +
-    encodeURIComponent("Live on Zoom (Link sent via Email)");
+    encodeURIComponent("Live on Zoom");
 
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900 selection:bg-amber-300 selection:text-slate-950">
-
       <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl">
           <div className="bg-linear-to-br from-[#040744] via-[#070c63] to-slate-950 px-6 py-10 text-center text-white sm:px-10">
@@ -78,9 +77,7 @@ function ThankYouContent() {
             )}
           </div>
 
-          {/* Body Content */}
           <div className="space-y-6 p-6 sm:p-10">
-            {/* Zoom Link Email Notice */}
             <div className="flex items-start gap-4 rounded-2xl border border-blue-200 bg-blue-50/70 p-4 sm:p-5">
               <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#05085E] text-amber-300">
                 <svg
@@ -93,20 +90,19 @@ function ThankYouContent() {
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"
+                    d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                   />
                 </svg>
               </div>
               <div>
                 <h2 className="text-base font-extrabold text-[#05085E]">
-                  Zoom Link Sent to Your Email
+                  Seat Confirmed
                 </h2>
                 <p className="mt-1 text-xs leading-relaxed text-slate-700 sm:text-sm">
-                  We have dispatched your{" "}
-                  <strong>Zoom meeting link and session details</strong> to the
-                  email address you entered during checkout. Please check your{" "}
+                  Your registration is confirmed. Please check your{" "}
                   <strong>Inbox</strong> (and Spam/Promotions folder just in
-                  case) within 2–5 minutes.
+                  case) for session updates, and join 5 minutes early using your
+                  registered name.
                 </p>
               </div>
             </div>
@@ -136,7 +132,7 @@ function ThankYouContent() {
                   <div>
                     <p className="text-xs text-slate-500">Date</p>
                     <p className="text-sm font-bold text-slate-900">
-                      Sunday, 20 December 2026
+                      Sunday, 03 January 2027
                     </p>
                   </div>
                 </div>
@@ -158,9 +154,9 @@ function ThankYouContent() {
                     </svg>
                   </span>
                   <div>
-                    <p className="text-xs text-slate-500">Time &amp; Duration</p>
+                    <p className="text-xs text-slate-500">Time</p>
                     <p className="text-sm font-bold text-slate-900">
-                      10:00 AM – 12:30 PM IST (150 mins)
+                      11:00 AM IST
                     </p>
                   </div>
                 </div>
@@ -184,7 +180,7 @@ function ThankYouContent() {
                   <div>
                     <p className="text-xs text-slate-500">Presenter</p>
                     <p className="text-sm font-bold text-slate-900">
-                      Rajat Prasad (30+ yrs experience)
+                      Rajat Prasad (25+ yrs experience)
                     </p>
                   </div>
                 </div>
@@ -216,13 +212,22 @@ function ThankYouContent() {
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row">
+              {/* <a
+                href={calendarUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#05085E] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#070c85]"
+              >
+                Add to Google Calendar
+              </a> */}
+
               <a
-                href="https://wa.me/8452808533?text=Hi"
+                href="https://wa.me/918452808533?text=Hi"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 px-5 py-3.5 text-sm font-bold text-emerald-900 transition hover:bg-emerald-100"
               >
-                Need Help? 
+                Need Help?
                 <svg
                   className="h-7 w-7 text-emerald-700"
                   fill="currentColor"
