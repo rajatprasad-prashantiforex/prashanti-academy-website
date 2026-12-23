@@ -627,6 +627,17 @@ export default function StockMarketAnalysisWebinar() {
       <span className="mq-i">Live Q&amp;A with Rajat Prasad</span>
       <span className="mq-i">Learn to read charts on your own</span></span></span></button>
 
+       <header className="nav">
+          <div className="w">
+            <div className="brand">
+              <img src="https://rajatprasad.com/wp-content/uploads/2026/10/WhatsApp_Image_2026-10-01_at_17.16.41-removebg-preview-e1790855980539.png" alt="Rajat Prasad" width="46" height="42" />
+              <div><b>Rajat Prasad</b>with Prashanti Academy</div>
+            </div>
+            <span className="live"><i></i> LIVE WEBINAR</span>
+            <a className="btn js-book" href="#offer">Book my seat &middot; &#8377;99</a>
+          </div>
+        </header>
+
         {/* hero */}
         <section className="hero">
           <div className="w">
