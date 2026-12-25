@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import LayoutShell from "@/components/LayoutShell";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import WebinarPromoWrapper from "@/components/WebinarPromoWrapper";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -26,7 +27,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={jakarta.variable}>
       <body className="font-sans antialiased bg-white text-brand-navy selection:bg-brand-gold/20 selection:text-brand-navy">
-        <LayoutShell>{children}</LayoutShell>
+        <LayoutShell>{children}<WebinarPromoWrapper /></LayoutShell>
         {gaId && <GoogleAnalytics gaId={gaId} />}
       </body>
     </html>

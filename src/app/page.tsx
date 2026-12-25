@@ -6,6 +6,7 @@ import Hero from "@/components/Hero";
 import MarketInsights from "@/components/MarketInsights";
 import PreviousTrainings from "@/components/PreviousTrainings";
 import StudentReviews from "@/components/StudentReviews";
+import UpcomingWebinarSection from "@/components/UpcomingWebinarSection";
 import WebinarSection from "@/components/WebinarSection";
 
 export const dynamic = "force-dynamic";
@@ -17,6 +18,7 @@ export default function Home() {
        {/* <Header/> */}
        <Hero/>
       {/* <WebinarSection/> */}
+      <UpcomingWebinarSection/>
        <AboutAcademy/>
        <AboutTrainer/>
        <CoursesSection/>
