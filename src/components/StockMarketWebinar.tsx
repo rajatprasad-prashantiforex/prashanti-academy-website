@@ -529,17 +529,38 @@ export default function StockMarketAnalysisWebinar() {
         });
 
         if (paymentResult?.payment_id) {
-          const verifyRes = await fetch("/api/webinar/verify", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              payment_id: paymentResult.payment_id,
-              name: form.name,
-              email: form.email,
-              phone: form.phone,
-              event_source_url: window.location.href,
-            }),
-          });
+          // const verifyRes = await fetch("/api/webinar/verify", {
+          //   method: "POST",
+          //   headers: { "Content-Type": "application/json" },
+          //   body: JSON.stringify({
+          //     payment_id: paymentResult.payment_id,
+          //     name: form.name,
+          //     email: form.email,
+          //     phone: form.phone,
+          //     event_source_url: window.location.href,
+          //   }),
+          // });
+          const searchParams = new URLSearchParams(window.location.search);
+  const utm = {
+    source: searchParams.get("utm_source") || "",
+    medium: searchParams.get("utm_medium") || "",
+    campaign: searchParams.get("utm_campaign") || "",
+    term: searchParams.get("utm_term") || "",
+    content: searchParams.get("utm_content") || "",
+  };
+
+  const verifyRes = await fetch("/api/webinar/verify", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      payment_id: paymentResult.payment_id,
+      name: form.name,
+      email: form.email,
+      phone: form.phone,
+      event_source_url: window.location.href,
+      utm,
+    }),
+  });
 
           if (!verifyRes.ok) {
             throw new Error(

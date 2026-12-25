@@ -27,10 +27,9 @@
 //   const apiKey = (process.env.LITELINK_API_KEY || "").trim();
 //   const templateName = (process.env.LITELINK_WEBINAR_TEMPLATE || "").trim();
 //   const language = (process.env.LITELINK_TEMPLATE_LANG || "en").trim();
-//   const zoomLink = (process.env.WEBINAR_ZOOM_JOIN_URL || "").trim();
 
 //   const to = normalizeIndianPhone(params.phone);
-//   if (!apiKey || !templateName || !to || !zoomLink) return;
+//   if (!apiKey || !templateName || !to) return;
 
 //   const waRes = await fetch("https://wa.litelink.co.in/api/v1/messages", {
 //     method: "POST",
@@ -44,7 +43,7 @@
 //       template: {
 //         name: templateName,
 //         language,
-//         variables: [params.name, zoomLink],
+//         variables: [params.name],
 //       },
 //     }),
 //   });
@@ -60,15 +59,16 @@
 //   name: string,
 //   paymentId: string
 // ) {
-//   const zoomLink = process.env.WEBINAR_ZOOM_JOIN_URL!;
-//   const meetingId = process.env.WEBINAR_ZOOM_MEETING_ID || "";
-//   const passcode = process.env.WEBINAR_ZOOM_PASSCODE || "";
+//   const zoomLink = (process.env.WEBINAR_ZOOM_JOIN_URL || "").trim();
+//   const meetingId = (process.env.WEBINAR_ZOOM_MEETING_ID || "").trim();
+//   const passcode = (process.env.WEBINAR_ZOOM_PASSCODE || "").trim();
 //   const logoUrl = (process.env.WEBINAR_ACADEMY_LOGO_URL || "").trim();
 //   const safeName = escapeHtml(name);
 //   const safePaymentId = escapeHtml(paymentId);
 //   const safeMeetingId = escapeHtml(meetingId);
 //   const safePasscode = escapeHtml(passcode);
 //   const safeLogoUrl = escapeHtml(logoUrl);
+//   const safeZoomLink = escapeHtml(zoomLink);
 
 //   const headerLogoHtml = safeLogoUrl
 //     ? `<img src="${safeLogoUrl}" alt="Prashanti Academy" width="40" height="40" style="display:inline-block;width:40px;height:40px;object-fit:contain;border-radius:8px;background:#ffffff;padding:4px;vertical-align:middle;" />`
@@ -85,17 +85,39 @@
 //     },
 //   });
 
+//   const zoomBlockHtml = zoomLink
+//     ? `
+//       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-bottom:18px;">
+//         <tr>
+//           <td align="center">
+//             <a href="${safeZoomLink}" target="_blank" rel="noreferrer" style="display:inline-block;background:#2D8CFF;color:#ffffff;text-decoration:none;font-size:14px;font-weight:800;padding:14px 28px;border-radius:10px;">
+//               Join Live Webinar on Zoom &rarr;
+//             </a>
+//           </td>
+//         </tr>
+//       </table>
+//       <p style="margin:0 0 18px;font-size:12px;line-height:1.6;color:#475569;word-break:break-all;">
+//         <strong>Direct Zoom Link:</strong><br/>
+//         <a href="${safeZoomLink}" target="_blank" rel="noreferrer" style="color:#05085e;">${safeZoomLink}</a>
+//       </p>
+//     `
+//     : `
+//       <p style="margin:0 0 18px;font-size:13px;line-height:1.6;color:#475569;">
+//         Zoom joining details will be shared separately before the session.
+//       </p>
+//     `;
+
 //   await transporter.sendMail({
 //     from: `"Prashanti Academy" <${process.env.SMTP_USER}>`,
 //     to: toEmail,
 //     subject:
-//       "Confirmed: Stock Market Analysis Webinar (03 Jan 2027) — Zoom Link",
+//       "Confirmed: Stock Market Analysis Webinar (03 Jan 2027) — Seat Confirmed",
 //     html: `
 //       <div style="margin:0;padding:28px 16px;background-color:#f1f5f9;font-family:Arial,Helvetica,sans-serif;color:#0f172a;">
 //         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;">
 //           <tr>
 //             <td style="background:#05085e;padding:28px 32px;color:#ffffff;">
-//             <div style="margin-bottom:14px;">
+//               <div style="margin-bottom:14px;">
 //                 ${headerLogoHtml}
 //                 <span style="display:inline-block;margin-left:10px;font-size:15px;font-weight:800;letter-spacing:0.2px;color:#ffffff;vertical-align:middle;">
 //                   Prashanti Academy
@@ -108,7 +130,7 @@
 //                 Stock Market Analysis Live Webinar
 //               </h1>
 //               <p style="margin:0;font-size:13px;line-height:1.5;color:#cbd5e1;">
-//                 Presented by <strong style="color:#ffffff;">Rajat Prasad</strong> (30+ years in investment banking &amp; treasury)
+//                 Presented by <strong style="color:#ffffff;">Rajat Prasad</strong> (25+ years in banking &amp; treasury markets)
 //               </p>
 //             </td>
 //           </tr>
@@ -119,7 +141,7 @@
 //                 Hi <strong>${safeName}</strong>,
 //               </p>
 //               <p style="margin:0 0 20px;font-size:14px;line-height:1.65;color:#334155;">
-//                 Thank you for registering with <strong>Prashanti Academy</strong>. Your seat is reserved. Please save the Zoom credentials below to join the live session on time:
+//                 Thank you for registering with <strong>Prashanti Academy</strong>. Your seat is reserved for the live session:
 //               </p>
 
 //               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:22px;">
@@ -132,24 +154,9 @@
 //                       </tr>
 //                       <tr>
 //                         <td style="padding:5px 0;color:#64748b;">Time</td>
-//                         <td style="padding:5px 0;font-weight:700;color:#0f172a;">10:00 AM – 12:30 PM IST (150 mins)</td>
+//                         <td style="padding:5px 0;font-weight:700;color:#0f172a;">11:00 AM IST</td>
 //                       </tr>
-//                       ${
-//                         safeMeetingId
-//                           ? `<tr>
-//                         <td style="padding:5px 0;color:#64748b;">Meeting ID</td>
-//                         <td style="padding:5px 0;font-family:monospace;font-size:14px;font-weight:700;color:#05085e;">${safeMeetingId}</td>
-//                       </tr>`
-//                           : ""
-//                       }
-//                       ${
-//                         safePasscode
-//                           ? `<tr>
-//                         <td style="padding:5px 0;color:#64748b;">Passcode</td>
-//                         <td style="padding:5px 0;font-family:monospace;font-size:14px;font-weight:700;color:#05085e;">${safePasscode}</td>
-//                       </tr>`
-//                           : ""
-//                       }
+                     
 //                       <tr>
 //                         <td style="padding:5px 0;color:#64748b;">Payment Ref</td>
 //                         <td style="padding:5px 0;font-family:monospace;font-size:12px;color:#475569;">${safePaymentId}</td>
@@ -158,25 +165,6 @@
 //                   </td>
 //                 </tr>
 //               </table>
-
-//               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-bottom:18px;">
-//                 <tr>
-//                   <td align="center">
-//                     <a href="${zoomLink}" target="_blank" rel="noreferrer" style="display:inline-block;background:#2D8CFF;color:#ffffff;text-decoration:none;font-size:14px;font-weight:800;padding:14px 28px;border-radius:10px;">
-//                       Join Live Webinar on Zoom &rarr;
-//                     </a>
-//                   </td>
-//                 </tr>
-//               </table>
-
-//               <p style="margin:0 0 18px;font-size:12px;line-height:1.6;color:#475569;word-break:break-all;">
-//                 <strong>Direct Zoom Link:</strong><br/>
-//                 <a href="${zoomLink}" target="_blank" rel="noreferrer" style="color:#05085e;">${zoomLink}</a>
-//               </p>
-
-//               <div style="background:#fffbeb;border-left:4px solid #f59e0b;padding:12px 14px;border-radius:6px;font-size:12px;line-height:1.55;color:#78350f;margin-bottom:20px;">
-//                 <strong>Important:</strong> Please join 5 minutes early using your registered name so the host can admit you smoothly from the waiting room.
-//               </div>
 
 //               <hr style="border:none;border-top:1px solid #e2e8f0;margin:20px 0;" />
 
@@ -232,11 +220,7 @@
 //     const cleanName = (name || "Participant").trim();
 //     const cleanPhone = typeof phone === "string" ? phone.trim() : "";
 
-//     await sendZoomConfirmationEmail(
-//       email.trim(),
-//       (name || "Participant").trim(),
-//       payment_id
-//     );
+//     await sendZoomConfirmationEmail(email.trim(), cleanName, payment_id);
 
 //     try {
 //       await sendWebinarWhatsAppMessage({
@@ -259,7 +243,10 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import crypto from "crypto";
 import { getZohoAccessToken } from "@/lib/zoho-auth";
+import { connectDB } from "@/lib/mongodb";
+import { Registration } from "@/models/Registration";
 
 function escapeHtml(str: string) {
   return str
@@ -318,16 +305,10 @@ async function sendZoomConfirmationEmail(
   name: string,
   paymentId: string
 ) {
-  const zoomLink = (process.env.WEBINAR_ZOOM_JOIN_URL || "").trim();
-  const meetingId = (process.env.WEBINAR_ZOOM_MEETING_ID || "").trim();
-  const passcode = (process.env.WEBINAR_ZOOM_PASSCODE || "").trim();
   const logoUrl = (process.env.WEBINAR_ACADEMY_LOGO_URL || "").trim();
   const safeName = escapeHtml(name);
   const safePaymentId = escapeHtml(paymentId);
-  const safeMeetingId = escapeHtml(meetingId);
-  const safePasscode = escapeHtml(passcode);
   const safeLogoUrl = escapeHtml(logoUrl);
-  const safeZoomLink = escapeHtml(zoomLink);
 
   const headerLogoHtml = safeLogoUrl
     ? `<img src="${safeLogoUrl}" alt="Prashanti Academy" width="40" height="40" style="display:inline-block;width:40px;height:40px;object-fit:contain;border-radius:8px;background:#ffffff;padding:4px;vertical-align:middle;" />`
@@ -343,28 +324,6 @@ async function sendZoomConfirmationEmail(
       pass: process.env.SMTP_PASS,
     },
   });
-
-  const zoomBlockHtml = zoomLink
-    ? `
-      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-bottom:18px;">
-        <tr>
-          <td align="center">
-            <a href="${safeZoomLink}" target="_blank" rel="noreferrer" style="display:inline-block;background:#2D8CFF;color:#ffffff;text-decoration:none;font-size:14px;font-weight:800;padding:14px 28px;border-radius:10px;">
-              Join Live Webinar on Zoom &rarr;
-            </a>
-          </td>
-        </tr>
-      </table>
-      <p style="margin:0 0 18px;font-size:12px;line-height:1.6;color:#475569;word-break:break-all;">
-        <strong>Direct Zoom Link:</strong><br/>
-        <a href="${safeZoomLink}" target="_blank" rel="noreferrer" style="color:#05085e;">${safeZoomLink}</a>
-      </p>
-    `
-    : `
-      <p style="margin:0 0 18px;font-size:13px;line-height:1.6;color:#475569;">
-        Zoom joining details will be shared separately before the session.
-      </p>
-    `;
 
   await transporter.sendMail({
     from: `"Prashanti Academy" <${process.env.SMTP_USER}>`,
@@ -415,7 +374,6 @@ async function sendZoomConfirmationEmail(
                         <td style="padding:5px 0;color:#64748b;">Time</td>
                         <td style="padding:5px 0;font-weight:700;color:#0f172a;">11:00 AM IST</td>
                       </tr>
-                     
                       <tr>
                         <td style="padding:5px 0;color:#64748b;">Payment Ref</td>
                         <td style="padding:5px 0;font-family:monospace;font-size:12px;color:#475569;">${safePaymentId}</td>
@@ -446,7 +404,9 @@ async function sendZoomConfirmationEmail(
 
 export async function POST(req: NextRequest) {
   try {
-    const { payment_id, name, email, phone } = await req.json();
+    const { payment_id, name, email, phone, event_source_url, utm } =
+      await req.json();
+
     if (!payment_id || !email) {
       return NextResponse.json(
         { error: "Missing payment_id or email" },
@@ -477,9 +437,47 @@ export async function POST(req: NextRequest) {
     }
 
     const cleanName = (name || "Participant").trim();
+    const cleanEmail = email.trim().toLowerCase();
     const cleanPhone = typeof phone === "string" ? phone.trim() : "";
 
-    await sendZoomConfirmationEmail(email.trim(), cleanName, payment_id);
+    await connectDB();
+
+    const uid = `PA-${Date.now().toString(36).toUpperCase()}-${crypto
+      .randomBytes(2)
+      .toString("hex")
+      .toUpperCase()}`;
+
+    await Registration.findOneAndUpdate(
+      { transactionId: payment_id },
+      {
+        $setOnInsert: { uid },
+        $set: {
+          name: cleanName,
+          email: cleanEmail,
+          phone: cleanPhone,
+          paymentStatus: "paid",
+          transactionId: payment_id,
+          amount: 99,
+          paidAt: new Date(),
+          eventSourceUrl: typeof event_source_url === "string" ? event_source_url : "",
+          utm: {
+            source: utm?.source || "",
+            medium: utm?.medium || "",
+            campaign: utm?.campaign || "",
+            term: utm?.term || "",
+            content: utm?.content || "",
+          },
+        },
+      },
+      { upsert: true, new: true }
+    );
+
+    await sendZoomConfirmationEmail(cleanEmail, cleanName, payment_id);
+
+    await Registration.updateOne(
+      { transactionId: payment_id },
+      { $set: { confirmationSent: true } }
+    );
 
     try {
       await sendWebinarWhatsAppMessage({
